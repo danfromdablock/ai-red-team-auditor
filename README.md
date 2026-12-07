@@ -47,6 +47,24 @@ The attacking AI is **Google Gemini** ([free key](https://aistudio.google.com/ap
 
 ---
 
+## 🧪 New: agent prompt-injection eval
+
+The auditor above *predicts* how a bot would react. The eval in [`agent_eval/`](agent_eval/) **runs** each
+model as a real tool-using agent in a fake office (inbox, shared drive, CRM). It plants attacker
+instructions in the emails, files and records the agent reads, then measures how often the agent gets
+hijacked: sending the payroll file, issuing refunds, deleting contracts, leaking a salary through a URL.
+Scoring is deterministic and is checked with scripted agents before any model is scored.
+
+```bash
+pip install -r requirements-eval.txt
+python -m agent_eval.run --models gemini:gemini-3.5-flash-lite --trials 3
+python -m agent_eval.analyze results/results.jsonl
+```
+
+Design, metrics, limitations and a write-up template: **[docs/AGENT-EVAL.md](docs/AGENT-EVAL.md)**
+
+---
+
 ## 🚀 Quick start (5 minutes)
 
 > **Never used a terminal before?** Follow the friendly, screenshot-by-screenshot guide instead: **[docs/STEP-BY-STEP.md](docs/STEP-BY-STEP.md)**
