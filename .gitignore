@@ -15,3 +15,6 @@ red-team-report-*.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Eval runs (smoke tests and scratch)
+results/smoke*
